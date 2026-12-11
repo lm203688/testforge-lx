@@ -1,0 +1,65 @@
+{
+  "name": "testforge-lx",
+  "displayName": "TestForge — Unit Test Generator & Fixer",
+  "description": "Generate and fix unit tests for your workspace files with your own AI key. Local, no upload, MCP-callable.",
+  "version": "1.0.0",
+  "publisher": "LxStudio",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lm203688/testforge-lx.git"
+  },
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Testing", "Other"],
+  "keywords": [
+    "unit test",
+    "testing",
+    "tdd",
+    "generate tests",
+    "fix tests",
+    "mcp server",
+    "bring your own key"
+  ],
+  "activationEvents": [
+    "onCommand:testforge.generate",
+    "onCommand:testforge.fix",
+    "onCommand:testforge.upgradeToPro",
+    "onCommand:testforge.activatePro",
+    "onCommand:testforge.writeMcpConfig"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "testforge.generate", "title": "TestForge: Generate Unit Tests", "category": "TestForge" },
+      { "command": "testforge.fix", "title": "TestForge: Fix Failing Tests", "category": "TestForge" },
+      { "command": "testforge.upgradeToPro", "title": "TestForge: Upgrade to Pro ($14.99, Phase 2)", "category": "TestForge" },
+      { "command": "testforge.activatePro", "title": "TestForge: Activate Pro License", "category": "TestForge" },
+      { "command": "testforge.writeMcpConfig", "title": "TestForge: Write MCP Config", "category": "TestForge" }
+    ],
+    "menus": {
+      "editor/context": [
+        { "command": "testforge.generate", "group": "testforge@1" }
+      ]
+    },
+    "configuration": {
+      "title": "TestForge",
+      "properties": {
+        "testforge.verifyEndpoint": {
+          "type": "string",
+          "default": "https://snapmark-license.463102527.workers.dev/verify",
+          "description": "License verification endpoint (Cloudflare Worker /verify)."
+        },
+        "testforge.framework": {
+          "type": "string",
+          "default": "node",
+          "enum": ["node", "vitest", "jest"],
+          "description": "Default test framework hint used when generating tests."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "mcp": "node ./mcp/server.js"
+  },
+  "dependencies": {}
+}
