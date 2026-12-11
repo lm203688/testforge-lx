@@ -1,0 +1,48 @@
+{
+  "name": "TestForge",
+  "displayName": "TestForge — Unit Test Generator & Fixer",
+  "tagline": "Generate and fix unit tests with your own AI key",
+  "description": "Generate and fix unit tests for your workspace files with your own AI key. Local, no upload, MCP-callable.",
+  "domain": "testforge.com",
+  "category": "Testing",
+  "price": "14.99",
+  "currency": "USD",
+  "platforms": ["VS Code Marketplace", "Open VSX", "MCP"],
+  "free": { "text": "up to 5 AI calls per day", "aiLimit": "local skeleton without a key" },
+  "pro": { "text": "Everything in Free, no daily limit, batch fixing and CI suggestions", "price": "$14.99 once" },
+  "features": [
+    "Generate focused unit tests for the file you have open",
+    "Fix a failing test with a focused suggestion",
+    "Bring-your-own-key AI: your key, your provider, sent only to that provider",
+    "Local dependency-free skeleton when no key is set",
+    "MCP server with a generate_tests tool (Requires your own API key)",
+    "Local-first: source and settings stay on your machine"
+  ],
+  "facts": [
+    { "label": "Storage", "value": "Local (VS Code global state)" },
+    { "label": "AI", "value": "Bring-your-own-key Gemini — we are not in the middle" },
+    { "label": "MCP", "value": "generate-tests (JSON-RPC stdio)" },
+    { "label": "Price", "value": "$14.99 one-time (Pro); Free tier with soft daily AI limit" },
+    { "label": "Privacy", "value": "No servers, no accounts, no telemetry" },
+    { "label": "License", "value": "Source code MIT-licensed" }
+  ],
+  "comparison": {
+    "title": "TestForge vs test-generation services",
+    "headers": ["TestForge", "Hosted test-generation service"],
+    "rows": [
+      ["$14.99 once, your own key", "Per-month subscription, cloud processing"],
+      ["Local-first: source stays on your machine", "Source uploaded to the vendor"]
+    ]
+  },
+  "faq": [
+    { "q": "Does it use a cloud paid model of yours?", "a": "No. You bring your own key and your source is sent only to the provider you configure. We are not in the middle." },
+    { "q": "Does it run CI?", "a": "No. v1 generates and fixes tests from your workspace files; it does not run a CI service." },
+    { "q": "Where is my source text sent?", "a": "Only to the AI provider you configure, with your own key. Nothing is uploaded to us." },
+    { "q": "What does Pro cost?", "a": "$14.99 one-time, no subscription." }
+  ],
+  "differentiator": "One-time price + local-first test generation that keeps source on your machine and uses your own key, without a cloud model or CI service.",
+  "keywords": ["unit test", "testing", "tdd", "generate tests", "fix tests", "mcp", "bring your own key", "local"],
+  "jsonldType": "SoftwareApplication",
+  "social": "TestForge: local-first unit test generator and fixer, $14.99 once, your own key.",
+  "ai": "Google Gemini (bring your own key)"
+}
