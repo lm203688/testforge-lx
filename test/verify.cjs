@@ -37,13 +37,13 @@ const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'))
 check('pkg name testforge-lx', pkg.name === 'testforge-lx');
 check('pkg publisher LxStudio', pkg.publisher === 'LxStudio');
 check('pkg license MIT', pkg.license === 'MIT');
-check('pkg no buyoutLink priceId', !JSON.stringify(pkg).includes('pri_'));
+check('pkg has buyoutLink priceId', JSON.stringify(pkg).includes('pri_01m9s32g4tgsfff379ws00csmw'));
 check('pkg commands include generate/fix/upgradeToPro/activatePro',
   ['testforge.generate', 'testforge.fix', 'testforge.upgradeToPro', 'testforge.activatePro'].every((c) => pkg.contributes.commands.some((x) => x.command === c)));
 
 // — license.js gate —
 const lic = fs.readFileSync(path.join(root, 'lib/license.js'), 'utf8');
-check('license buyout empty (coming soon)', /const DEFAULT_BUYOUT_LINK = '';/.test(lic));
+check('license buyout set', lic.includes('https://snapmark-t3-checkout.pages.dev/?priceId=pri_01m9s32g4tgsfff379ws00csmw'));
 check('license verify endpoint present', lic.includes('/verify'));
 check('license isPro/savePro', lic.includes('function isPro') && lic.includes('function savePro'));
 
