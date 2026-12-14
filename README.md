@@ -3,7 +3,7 @@
 TestForge generates and fixes unit tests for the files in your workspace, using your own AI key (bring your own key). It reads the file you open locally and, with a key, asks the provider you configure for a focused test — without us ever seeing it. MCP-callable.
 
 - **Free**: up to 5 AI calls per day (a local skeleton is written even without a key).
-- **Pro** ($14.99, one-time buyout): unlimited AI, batch fixing and CI suggestions. *Pro checkout is not yet wired; the upgrade command reports coming soon until the Paddle product is created.*
+- **Pro** ($14.99, one-time buyout): unlimited AI, batch fixing and CI suggestions. *Pro is a one-time Paddle purchase; the upgrade command opens checkout and you activate the license you receive.*
 
 ## Features
 - **Generate Unit Tests**: with an API key set, write focused tests for the open file; without a key, write a local, dependency-free skeleton you can run immediately.
