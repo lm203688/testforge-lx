@@ -13,7 +13,7 @@
  *
  * Pro (Phase 2, upcoming): license system is in place (activatePro verifies a
  * key); the buyout price is not created yet, so the upgrade command reports
- * "coming soon". This release is fully free.
+ * The Pro price is a one-time Paddle buyout wired in lib/license.js.
  */
 
 const vscode = require('vscode');
@@ -93,7 +93,7 @@ function activate(context) {
     vscode.commands.registerCommand('testforge.upgradeToPro', async () => {
       const link = readBuyoutLink((k, d) => vscode.workspace.getConfiguration('testforge').get(k, d));
       if (!link) {
-        vscode.window.showInformationMessage('TestForge: Pro ($14.99) checkout is configured at release \u2014 coming soon.');
+        vscode.window.showInformationMessage('TestForge Pro is a one-time purchase. After checkout, run \"TestForge: Activate Pro\" and paste your license key.');
         return;
       }
       vscode.env.openExternal(vscode.Uri.parse(link));
