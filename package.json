@@ -9,8 +9,13 @@
     "type": "git",
     "url": "https://github.com/lm203688/testforge-lx.git"
   },
-  "engines": { "vscode": "^1.80.0" },
-  "categories": ["Testing", "Other"],
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Testing",
+    "Other"
+  ],
   "keywords": [
     "unit test",
     "testing",
@@ -30,15 +35,38 @@
   "main": "./extension.js",
   "contributes": {
     "commands": [
-      { "command": "testforge.generate", "title": "TestForge: Generate Unit Tests", "category": "TestForge" },
-      { "command": "testforge.fix", "title": "TestForge: Fix Failing Tests", "category": "TestForge" },
-      { "command": "testforge.upgradeToPro", "title": "TestForge: Upgrade to Pro ($14.99, Phase 2)", "category": "TestForge" },
-      { "command": "testforge.activatePro", "title": "TestForge: Activate Pro License", "category": "TestForge" },
-      { "command": "testforge.writeMcpConfig", "title": "TestForge: Write MCP Config", "category": "TestForge" }
+      {
+        "command": "testforge.generate",
+        "title": "TestForge: Generate Unit Tests",
+        "category": "TestForge"
+      },
+      {
+        "command": "testforge.fix",
+        "title": "TestForge: Fix Failing Tests",
+        "category": "TestForge"
+      },
+      {
+        "command": "testforge.upgradeToPro",
+        "title": "TestForge: Upgrade to Pro ($14.99, Phase 2)",
+        "category": "TestForge"
+      },
+      {
+        "command": "testforge.activatePro",
+        "title": "TestForge: Activate Pro License",
+        "category": "TestForge"
+      },
+      {
+        "command": "testforge.writeMcpConfig",
+        "title": "TestForge: Write MCP Config",
+        "category": "TestForge"
+      }
     ],
     "menus": {
       "editor/context": [
-        { "command": "testforge.generate", "group": "testforge@1" }
+        {
+          "command": "testforge.generate",
+          "group": "testforge@1"
+        }
       ]
     },
     "configuration": {
@@ -52,8 +80,17 @@
         "testforge.framework": {
           "type": "string",
           "default": "node",
-          "enum": ["node", "vitest", "jest"],
+          "enum": [
+            "node",
+            "vitest",
+            "jest"
+          ],
           "description": "Default test framework hint used when generating tests."
+        },
+        "testforge.buyoutLink": {
+          "type": "string",
+          "default": "https://snapmark-t3-checkout.pages.dev/?priceId=pri_01m9s32g4tgsfff379ws00csmw",
+          "description": "One-time Paddle checkout link for TestForge Pro."
         }
       }
     }
