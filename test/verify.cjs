@@ -2,7 +2,7 @@
 /* TestForge release self-check. Run: node test/verify.cjs
    Checks: node --check all JS, JSON valid, CJK 0 (user-visible + store materials),
    banned words 0, no priceId placeholder, MCP "Requires your own API key" wording,
-   license gate present, buyout link empty (coming soon). */
+   license gate present, buyout link set to the shared Paddle checkout. */
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
